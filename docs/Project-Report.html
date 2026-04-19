@@ -91,7 +91,57 @@
     .cover {
       display: grid;
       align-content: center;
-      min-height: 225mm;
+      min-height: 274mm;
+    }
+
+    .front-page {
+      text-align: center;
+    }
+
+    .university-title {
+      margin-bottom: 28mm;
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .report-title {
+      margin-bottom: 9mm;
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .topic-title {
+      margin-bottom: 24mm;
+      color: #157f9d;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .student-block {
+      display: inline-block;
+      min-width: 125mm;
+      border: 1px solid #cfd8df;
+      padding: 12mm;
+      background: #f8fafb;
+      text-align: left;
+    }
+
+    .student-block p {
+      margin-bottom: 6mm;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .student-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .student-block strong {
+      display: inline-block;
+      min-width: 25mm;
     }
 
     .subtitle {
@@ -105,7 +155,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin: 20px 0;
+      margin: 12px 0;
     }
 
     .meta-grid div,
@@ -122,7 +172,7 @@
     }
 
     .figure {
-      margin: 10px 0 12px;
+      margin: 8px 0 10px;
       border: 1px solid #cfd8df;
       padding: 6px;
       background: #ffffff;
@@ -131,7 +181,7 @@
     .figure img {
       display: block;
       width: 100%;
-      max-height: 58mm;
+      max-height: 54mm;
       object-fit: contain;
     }
 
@@ -140,15 +190,6 @@
       color: #465564;
       font-size: 11px;
       text-align: center;
-    }
-
-    .footer {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      color: #465564;
-      font-size: 11px;
-      text-align: right;
     }
 
     .flow {
@@ -162,49 +203,55 @@
     .flow span {
       border: 1px solid #b8c9d3;
       background: #edf7f4;
-      padding: 8px 4px;
+      padding: 6px 4px;
       font-size: 10px;
       font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <section class="page cover">
+  <section class="page cover front-page">
     <div>
-      <h1>SAPSS Procure-to-Pay Cycle Simulator</h1>
-      <p class="subtitle">
-        Project report for an end-to-end Procure-to-Pay scenario in SAP Materials Management.
-        The project demonstrates how a business requirement moves through purchasing,
-        inventory, invoice verification, payment, and audit closure.
-      </p>
-      <div class="meta-grid">
-        <div><strong>Topic</strong>Procure-to-Pay (P2P) - Full Purchasing Cycle (SAP MM)</div>
-        <div><strong>Project Type</strong>Static interactive web application with documentation</div>
-        <div><strong>Scenario</strong>Procurement of 40 ergonomic office chairs for a training room</div>
-        <div><strong>Prepared For</strong>Academic project submission</div>
+      <div class="university-title">KIIT University</div>
+      <div class="report-title">SAP Project Report</div>
+      <div class="topic-title">Procure-to-Pay (P2P)</div>
+      <div class="student-block">
+        <p><strong>Name:</strong> Shreyansh Verma</p>
+        <p><strong>Roll No:</strong> 2305571</p>
+        <p><strong>Program:</strong> SAP Certified Associate - Backend Developer - SAP CAP (BATCH-B6)</p>
       </div>
-      <h2>Problem Statement</h2>
-      <p>
-        Organizations often face delays and control gaps when purchase requests, supplier
-        selection, goods receipt, invoice verification, and payment are handled as separate
-        activities. A learner studying SAP MM must understand how each process step generates
-        business documents and how those documents are connected across materials management
-        and finance. The problem addressed by this project is the need for a clear, practical,
-        and step-by-step demonstration of the complete P2P cycle.
-      </p>
-      <h2>Objective</h2>
-      <p>
-        The objective is to create a working educational simulator that explains the end-to-end
-        SAP MM purchasing cycle using a realistic business case. It helps users trace document
-        numbers, understand user roles, identify transaction codes, and observe controls such
-        as release strategy and three-way matching.
-      </p>
     </div>
-    <div class="footer">1</div>
   </section>
 
   <section class="page">
     <h1>Solution and Features</h1>
+    <p class="subtitle">
+      Project report for an end-to-end Procure-to-Pay scenario in SAP Materials Management.
+      The project demonstrates how a business requirement moves through purchasing,
+      inventory, invoice verification, payment, and audit closure.
+    </p>
+    <div class="meta-grid">
+      <div><strong>Topic</strong>Procure-to-Pay (P2P) - Full Purchasing Cycle (SAP MM)</div>
+      <div><strong>Project Type</strong>Static interactive web application with documentation</div>
+      <div><strong>Scenario</strong>Procurement of 40 ergonomic office chairs for a training room</div>
+      <div><strong>Prepared For</strong>Academic project submission</div>
+    </div>
+    <h2>Problem Statement</h2>
+    <p>
+      Organizations often face delays and control gaps when purchase requests, supplier
+      selection, goods receipt, invoice verification, and payment are handled as separate
+      activities. A learner studying SAP MM must understand how each process step generates
+      business documents and how those documents are connected across materials management
+      and finance. The problem addressed by this project is the need for a clear, practical,
+      and step-by-step demonstration of the complete P2P cycle.
+    </p>
+    <h2>Objective</h2>
+    <p>
+      The objective is to create a working educational simulator that explains the end-to-end
+      SAP MM purchasing cycle using a realistic business case. It helps users trace document
+      numbers, understand user roles, identify transaction codes, and observe controls such
+      as release strategy and three-way matching.
+    </p>
     <h2>Proposed Solution</h2>
     <p>
       The proposed solution is a browser-based SAPSS P2P Cycle Simulator. It is built as a
@@ -238,16 +285,10 @@
       verified against the PO and goods receipt. Finally, finance processes vendor payment
       and the process owner reviews the complete audit trail.
     </p>
-    <h2>Business Roles</h2>
-    <table>
-      <tr><th>Role</th><th>Responsibility</th><th>Key Output</th></tr>
-      <tr><td>Department Requester</td><td>Raises purchase requirement with material, quantity, date, and cost center.</td><td>Purchase Requisition</td></tr>
-      <tr><td>Purchase Officer</td><td>Handles RFQ, quotation comparison, PO creation, and PO release.</td><td>Released Purchase Order</td></tr>
-      <tr><td>Store Executive</td><td>Receives goods and posts goods receipt against the PO.</td><td>Material Document</td></tr>
-      <tr><td>Accounts Payable</td><td>Verifies invoice using PO and GR reference.</td><td>Invoice Document</td></tr>
-      <tr><td>Finance Team</td><td>Executes payment run and clears vendor liability.</td><td>Payment Document</td></tr>
-    </table>
-    <div class="footer">2</div>
+    <p>
+      The major roles in the scenario are department requester, purchase officer, store
+      executive, accounts payable user, finance team, and process owner.
+    </p>
   </section>
 
   <section class="page">
@@ -272,7 +313,6 @@
       material, vendor, quantity, and total cycle value. The progress panel helps the user
       understand that P2P is a sequence of linked events rather than isolated SAP screens.
     </p>
-    <div class="footer">3</div>
   </section>
 
   <section class="page">
@@ -296,7 +336,6 @@
       <tr><td>PowerShell</td><td>Build script for screenshots, PDF generation, and packaging support.</td></tr>
       <tr><td>Git</td><td>Version control and GitHub-ready repository preparation.</td></tr>
     </table>
-    <div class="footer">4</div>
   </section>
 
   <section class="page">
@@ -331,7 +370,6 @@
       The project includes a working folder, source files, screenshots, project report PDF, ZIP
       package, Git repository initialization, and instructions for creating the public GitHub link.
     </div>
-    <div class="footer">5</div>
   </section>
 </body>
 </html>

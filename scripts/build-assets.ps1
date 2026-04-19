@@ -22,6 +22,18 @@ New-Item -ItemType Directory -Force -Path $ScreenshotDir | Out-Null
 
 $IndexUri = [System.Uri]::new($Index).AbsoluteUri
 $ReportUri = [System.Uri]::new($ReportHtml).AbsoluteUri
+$BrowserProfile = Join-Path ([System.IO.Path]::GetTempPath()) ("sapss-p2p-profile-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Force -Path $BrowserProfile | Out-Null
+$CommonBrowserArgs = @(
+  "--headless=new",
+  "--disable-gpu",
+  "--disable-extensions",
+  "--disable-background-networking",
+  "--disable-sync",
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--user-data-dir=$BrowserProfile"
+)
 
 $captures = @(
   @{ Name = "overview.png"; Url = $IndexUri },
@@ -32,8 +44,7 @@ $captures = @(
 foreach ($capture in $captures) {
   $output = Join-Path $ScreenshotDir $capture.Name
   & $Browser `
-    --headless=new `
-    --disable-gpu `
+    @CommonBrowserArgs `
     --hide-scrollbars `
     --window-size=1365,900 `
     "--screenshot=$output" `
@@ -45,8 +56,8 @@ if (Test-Path -LiteralPath $ReportPdf) {
 }
 
 & $Browser `
-  --headless=new `
-  --disable-gpu `
+  @CommonBrowserArgs `
+  --print-to-pdf-no-header `
   "--print-to-pdf=$ReportPdf" `
   $ReportUri | Out-Null
 
