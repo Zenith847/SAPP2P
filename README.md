@@ -47,14 +47,3 @@ sapss-p2p-cycle/
 - JavaScript
 - Microsoft Edge headless mode for report PDF and screenshot generation
 
-## GitHub Upload
-
-After creating a new public repository on GitHub, push this local project with:
-
-```bash
-git remote add origin https://github.com/YOUR_USERNAME/sapss-p2p-cycle.git
-git branch -M main
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` with your GitHub username.
