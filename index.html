@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAPSS P2P Cycle Simulator</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">SS</span>
+      <div>
+        <p class="eyebrow">SAP MM End-to-End Scenario</p>
+        <h1>SAPSS Procure-to-Pay Cycle</h1>
+      </div>
+    </div>
+    <nav class="nav-actions" aria-label="Primary">
+      <a href="#cycle">Cycle</a>
+      <a href="#documents">Documents</a>
+      <a href="#controls">Controls</a>
+      <a href="docs/SAPSS-P2P-Project-Report.pdf">Report PDF</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="scenario-shell" id="overview">
+      <div class="scenario-copy">
+        <p class="eyebrow">Working project</p>
+        <h2>Interactive purchasing cycle for office chair procurement</h2>
+        <p>
+          This project demonstrates the SAP Materials Management Procure-to-Pay flow from purchase
+          requisition to vendor payment. The scenario tracks documents, approvals, stock posting,
+          invoice verification, and final accounting impact.
+        </p>
+        <div class="quick-stats" aria-label="Scenario summary">
+          <div>
+            <span>Material</span>
+            <strong>ERG-CHAIR-01</strong>
+          </div>
+          <div>
+            <span>Quantity</span>
+            <strong>40 units</strong>
+          </div>
+          <div>
+            <span>Vendor</span>
+            <strong>V-1009</strong>
+          </div>
+          <div>
+            <span>Cycle Value</span>
+            <strong>INR 1,48,000</strong>
+          </div>
+        </div>
+      </div>
+
+      <aside class="process-panel" aria-label="Current process status">
+        <div class="status-head">
+          <span>Scenario Status</span>
+          <strong id="statusLabel">In Progress</strong>
+        </div>
+        <div class="radial-progress" id="radialProgress" role="img" aria-label="Process completion">
+          <span id="progressValue">14%</span>
+        </div>
+        <p id="currentStepText">Purchase requisition created by department user.</p>
+        <button class="primary-action" id="advanceBtn" type="button">Advance Cycle</button>
+      </aside>
+    </section>
+
+    <section class="section-band" id="cycle">
+      <div class="section-heading">
+        <p class="eyebrow">Step-by-step process</p>
+        <h2>Procure-to-Pay flow in SAP MM</h2>
+      </div>
+      <div class="cycle-layout">
+        <div class="timeline" id="timeline" aria-label="P2P cycle steps"></div>
+        <article class="step-detail" id="stepDetail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="section-band document-band" id="documents">
+      <div class="section-heading">
+        <p class="eyebrow">Document flow</p>
+        <h2>Business documents generated in the scenario</h2>
+      </div>
+      <div class="document-grid" id="documentGrid"></div>
+    </section>
+
+    <section class="section-band" id="controls">
+      <div class="section-heading">
+        <p class="eyebrow">Validation</p>
+        <h2>Process controls and exception handling</h2>
+      </div>
+      <div class="controls-grid">
+        <article class="control-block">
+          <h3>Three-way match</h3>
+          <p>Invoice quantity and value are checked against purchase order and goods receipt before posting liability.</p>
+          <ul>
+            <li>PO: 40 units at INR 3,700 each</li>
+            <li>GR: 40 units received at plant 1000</li>
+            <li>Invoice: INR 1,48,000 accepted</li>
+          </ul>
+        </article>
+        <article class="control-block">
+          <h3>Release strategy</h3>
+          <p>Purchase requisition and purchase order require approval because the value crosses the department threshold.</p>
+          <ul>
+            <li>Requester creates PR</li>
+            <li>Manager approves demand</li>
+            <li>Purchase officer releases PO</li>
+          </ul>
+        </article>
+        <article class="control-block">
+          <h3>Audit evidence</h3>
+          <p>Each step stores reference numbers so the complete chain can be reviewed during internal audit.</p>
+          <ul>
+            <li>PR, PO, material document, invoice document</li>
+            <li>Vendor master and payment reference</li>
+            <li>Posting dates and responsible roles</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SAPSS P2P Cycle Simulator</span>
+    <span>Educational project for SAP MM purchasing process</span>
+  </footer>
+
+  <script src="src/app.js"></script>
+</body>
+</html>

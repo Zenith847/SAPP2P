@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SAPSS P2P Project Report</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1b242d;
+      background: #ffffff;
+      font-size: 12px;
+      line-height: 1.42;
+      text-align: justify;
+    }
+
+    .page {
+      position: relative;
+      min-height: 274mm;
+      padding-bottom: 14mm;
+      page-break-after: always;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      line-height: 1.35;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 10px 0 5px;
+      font-size: 14px;
+      line-height: 1.35;
+      color: #157f9d;
+    }
+
+    h3 {
+      margin: 7px 0 4px;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0 0 6px;
+    }
+
+    ul,
+    ol {
+      margin: 5px 0 8px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 9px 0 12px;
+      font-size: 10.5px;
+      text-align: left;
+    }
+
+    th,
+    td {
+      border: 1px solid #cfd8df;
+      padding: 4px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #edf7f4;
+    }
+
+    .cover {
+      display: grid;
+      align-content: center;
+      min-height: 225mm;
+    }
+
+    .subtitle {
+      margin: 0 auto 22px;
+      max-width: 130mm;
+      color: #465564;
+      text-align: center;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .meta-grid div,
+    .note-box {
+      border: 1px solid #cfd8df;
+      background: #f8fafb;
+      padding: 9px;
+    }
+
+    .note-box strong,
+    .meta-grid strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .figure {
+      margin: 10px 0 12px;
+      border: 1px solid #cfd8df;
+      padding: 6px;
+      background: #ffffff;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      max-height: 58mm;
+      object-fit: contain;
+    }
+
+    .caption {
+      margin: 5px 0 0;
+      color: #465564;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .footer {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      color: #465564;
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin: 10px 0 12px;
+      text-align: center;
+    }
+
+    .flow span {
+      border: 1px solid #b8c9d3;
+      background: #edf7f4;
+      padding: 8px 4px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div>
+      <h1>SAPSS Procure-to-Pay Cycle Simulator</h1>
+      <p class="subtitle">
+        Project report for an end-to-end Procure-to-Pay scenario in SAP Materials Management.
+        The project demonstrates how a business requirement moves through purchasing,
+        inventory, invoice verification, payment, and audit closure.
+      </p>
+      <div class="meta-grid">
+        <div><strong>Topic</strong>Procure-to-Pay (P2P) - Full Purchasing Cycle (SAP MM)</div>
+        <div><strong>Project Type</strong>Static interactive web application with documentation</div>
+        <div><strong>Scenario</strong>Procurement of 40 ergonomic office chairs for a training room</div>
+        <div><strong>Prepared For</strong>Academic project submission</div>
+      </div>
+      <h2>Problem Statement</h2>
+      <p>
+        Organizations often face delays and control gaps when purchase requests, supplier
+        selection, goods receipt, invoice verification, and payment are handled as separate
+        activities. A learner studying SAP MM must understand how each process step generates
+        business documents and how those documents are connected across materials management
+        and finance. The problem addressed by this project is the need for a clear, practical,
+        and step-by-step demonstration of the complete P2P cycle.
+      </p>
+      <h2>Objective</h2>
+      <p>
+        The objective is to create a working educational simulator that explains the end-to-end
+        SAP MM purchasing cycle using a realistic business case. It helps users trace document
+        numbers, understand user roles, identify transaction codes, and observe controls such
+        as release strategy and three-way matching.
+      </p>
+    </div>
+    <div class="footer">1</div>
+  </section>
+
+  <section class="page">
+    <h1>Solution and Features</h1>
+    <h2>Proposed Solution</h2>
+    <p>
+      The proposed solution is a browser-based SAPSS P2P Cycle Simulator. It is built as a
+      static web project so that it can be opened directly from the submitted ZIP without
+      installing a server or database. The simulator uses a single business scenario and
+      shows each step from demand creation to vendor payment. It also includes generated
+      screenshots and this formatted PDF report for submission.
+    </p>
+    <h2>Main Features</h2>
+    <ul>
+      <li>Interactive timeline covering purchase requisition, RFQ, quotation comparison, purchase order, goods receipt, invoice verification, vendor payment, and audit closure.</li>
+      <li>Document flow cards showing SAP-style references such as PR, RFQ, PO, material document, invoice document, and payment document.</li>
+      <li>Progress indicator that changes as the user advances through the purchasing cycle.</li>
+      <li>Control section explaining release strategy, three-way matching, and audit evidence.</li>
+      <li>Responsive layout that works on desktop and mobile browsers.</li>
+    </ul>
+    <h2>Process Flow</h2>
+    <div class="flow">
+      <span>PR</span>
+      <span>RFQ</span>
+      <span>PO</span>
+      <span>GR</span>
+      <span>MIRO</span>
+      <span>F110</span>
+      <span>Audit</span>
+    </div>
+    <p>
+      The scenario begins when the admin department raises a purchase requisition for office
+      chairs. The purchasing team identifies and evaluates suppliers, creates a purchase
+      order, and sends it to the selected vendor. After goods are received, the invoice is
+      verified against the PO and goods receipt. Finally, finance processes vendor payment
+      and the process owner reviews the complete audit trail.
+    </p>
+    <h2>Business Roles</h2>
+    <table>
+      <tr><th>Role</th><th>Responsibility</th><th>Key Output</th></tr>
+      <tr><td>Department Requester</td><td>Raises purchase requirement with material, quantity, date, and cost center.</td><td>Purchase Requisition</td></tr>
+      <tr><td>Purchase Officer</td><td>Handles RFQ, quotation comparison, PO creation, and PO release.</td><td>Released Purchase Order</td></tr>
+      <tr><td>Store Executive</td><td>Receives goods and posts goods receipt against the PO.</td><td>Material Document</td></tr>
+      <tr><td>Accounts Payable</td><td>Verifies invoice using PO and GR reference.</td><td>Invoice Document</td></tr>
+      <tr><td>Finance Team</td><td>Executes payment run and clears vendor liability.</td><td>Payment Document</td></tr>
+    </table>
+    <div class="footer">2</div>
+  </section>
+
+  <section class="page">
+    <h1>Step-by-Step Process</h1>
+    <h2>End-to-End SAP MM Steps</h2>
+    <table>
+      <tr><th>Step</th><th>SAP Transaction</th><th>Description</th><th>Output</th></tr>
+      <tr><td>Purchase Requisition</td><td>ME51N</td><td>Requester records the material demand for 40 ergonomic chairs.</td><td>PR 1000004312</td></tr>
+      <tr><td>Source Determination</td><td>ME41 / ME47</td><td>Purchasing sends RFQ, maintains quotations, and selects the vendor.</td><td>RFQ 6000000190</td></tr>
+      <tr><td>Purchase Order</td><td>ME21N</td><td>PO is created with price, tax, account assignment, and delivery schedule.</td><td>PO 4500007821</td></tr>
+      <tr><td>Goods Receipt</td><td>MIGO</td><td>Store posts receipt using movement type 101 after checking quantity.</td><td>Material Document 5000012460</td></tr>
+      <tr><td>Invoice Verification</td><td>MIRO</td><td>Vendor invoice is matched with PO and GR before posting liability.</td><td>Invoice 5105600791</td></tr>
+      <tr><td>Payment</td><td>F110</td><td>Payment program creates proposal and posts outgoing payment.</td><td>Payment 2000045118</td></tr>
+    </table>
+    <h2>Screenshot 1: Application Overview</h2>
+    <div class="figure">
+      <img src="../assets/screenshots/overview.png" alt="SAPSS P2P simulator overview screenshot">
+      <p class="caption">Dashboard view showing scenario summary, cycle value, vendor, material, and process progress.</p>
+    </div>
+    <p>
+      The overview screen communicates the business case immediately. It presents the selected
+      material, vendor, quantity, and total cycle value. The progress panel helps the user
+      understand that P2P is a sequence of linked events rather than isolated SAP screens.
+    </p>
+    <div class="footer">3</div>
+  </section>
+
+  <section class="page">
+    <h1>Screenshots and Technical Stack</h1>
+    <h2>Screenshot 2: Step Timeline</h2>
+    <div class="figure">
+      <img src="../assets/screenshots/cycle.png" alt="SAPSS P2P process timeline screenshot">
+      <p class="caption">Timeline view showing transaction codes, roles, inputs, actions, and outputs.</p>
+    </div>
+    <h2>Screenshot 3: Document Flow</h2>
+    <div class="figure">
+      <img src="../assets/screenshots/documents.png" alt="SAPSS P2P document flow screenshot">
+      <p class="caption">Document cards showing PR, RFQ, PO, goods receipt, invoice, payment, stock, and audit references.</p>
+    </div>
+    <h2>Tech Stack</h2>
+    <table>
+      <tr><th>Technology</th><th>Purpose</th></tr>
+      <tr><td>HTML5</td><td>Creates the structure of the web application and report document.</td></tr>
+      <tr><td>CSS3</td><td>Provides responsive layout, timeline, cards, progress indicator, and print formatting.</td></tr>
+      <tr><td>JavaScript</td><td>Controls timeline selection, document rendering, and progress updates.</td></tr>
+      <tr><td>PowerShell</td><td>Build script for screenshots, PDF generation, and packaging support.</td></tr>
+      <tr><td>Git</td><td>Version control and GitHub-ready repository preparation.</td></tr>
+    </table>
+    <div class="footer">4</div>
+  </section>
+
+  <section class="page">
+    <h1>Unique Points and Future Improvements</h1>
+    <h2>Unique Points</h2>
+    <ul>
+      <li>The project converts a complex SAP MM process into an interactive learning workflow.</li>
+      <li>Each step connects roles, transaction codes, inputs, actions, and outputs.</li>
+      <li>The sample document numbers make the scenario easier to trace from PR to payment.</li>
+      <li>Controls such as release strategy and three-way matching are included, not only the operational steps.</li>
+      <li>The project runs offline, which makes it suitable for ZIP-based academic submission.</li>
+    </ul>
+    <h2>Future Improvements</h2>
+    <ul>
+      <li>Add login-based roles for requester, buyer, stores, accounts payable, and finance.</li>
+      <li>Add form screens where a user can create a simulated PR, PO, GR, and invoice.</li>
+      <li>Store transaction data in a local database or backend API for repeated practice.</li>
+      <li>Add exception cases such as partial goods receipt, blocked invoice, price variance, and rejected quotation.</li>
+      <li>Export the generated document flow as PDF for audit practice.</li>
+    </ul>
+    <h2>Conclusion</h2>
+    <p>
+      The SAPSS Procure-to-Pay Cycle Simulator provides a complete educational demonstration
+      of the SAP MM purchasing cycle. It explains how business requirements become purchase
+      requisitions, how purchasing selects a vendor and creates a purchase order, how inventory
+      is updated through goods receipt, and how finance completes invoice verification and
+      payment. The project supports conceptual understanding through a working interface,
+      screenshots, process controls, and a structured report.
+    </p>
+    <div class="note-box">
+      <strong>Submission Checklist</strong>
+      The project includes a working folder, source files, screenshots, project report PDF, ZIP
+      package, Git repository initialization, and instructions for creating the public GitHub link.
+    </div>
+    <div class="footer">5</div>
+  </section>
+</body>
+</html>

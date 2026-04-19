@@ -1,0 +1,17 @@
+{
+  "name": "sapss-p2p-cycle",
+  "version": "1.0.0",
+  "description": "Interactive SAP MM Procure-to-Pay cycle simulator and project report.",
+  "private": true,
+  "scripts": {
+    "build:docs": "powershell -ExecutionPolicy Bypass -File scripts/build-assets.ps1"
+  },
+  "keywords": [
+    "sap-mm",
+    "procure-to-pay",
+    "p2p",
+    "education"
+  ],
+  "author": "SAPSS Project",
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+{
+  "project": "SAPSS Procure-to-Pay Cycle Simulator",
+  "domain": "SAP Materials Management",
+  "scenario": "Procurement of 40 ergonomic office chairs for a training room",
+  "company_code": "1000",
+  "plant": "1000",
+  "storage_location": "SL01",
+  "material": "ERG-CHAIR-01",
+  "vendor": "V-1009",
+  "cycle_value_inr": 148000,
+  "steps": [
+    "Purchase Requisition",
+    "Source Determination",
+    "Purchase Order",
+    "Goods Receipt",
+    "Invoice Verification",
+    "Vendor Payment",
+    "Audit Closure"
+  ],
+  "sap_transactions": ["ME51N", "ME41", "ME47", "ME21N", "MIGO", "MIRO", "F110", "ME23N", "FBL1N"]
+}
