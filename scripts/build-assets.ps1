@@ -57,6 +57,7 @@ if (Test-Path -LiteralPath $ReportPdf) {
 
 & $Browser `
   @CommonBrowserArgs `
+  --no-pdf-header-footer `
   --print-to-pdf-no-header `
   "--print-to-pdf=$ReportPdf" `
   $ReportUri | Out-Null
